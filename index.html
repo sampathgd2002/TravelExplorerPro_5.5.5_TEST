@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travel Explorer Pro - Test Release</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
+</head>
+<body>
+  <div id="bgSlider"></div><div id="bgOverlay"></div><div id="toast"></div>
+  <section id="authScreen" class="authScreen">
+    <div class="authCard glass">
+      <div class="brand"><span>🌍</span><div><h1>Travel Explorer Pro</h1><p>Private test build</p></div></div>
+      <div class="authTabs"><button id="loginModeBtn" onclick="setAuthMode('login')">Login</button><button id="signupModeBtn" onclick="setAuthMode('signup')">Sign Up</button><button id="forgotModeBtn" onclick="setAuthMode('forgot')">Forgot?</button></div>
+      <p id="authTitle" class="authTitle">Login</p>
+      <label>Email address<input id="email" type="email" placeholder="example@email.com" autocomplete="email" /></label>
+      <label id="passwordLabel">Password<input id="password" type="password" placeholder="Enter password" autocomplete="current-password" /></label>
+      <label id="confirmPasswordLabel" style="display:none">Confirm password<input id="confirmPassword" type="password" placeholder="Re-enter password" autocomplete="new-password" /></label>
+      <button id="loginBtn" class="primaryBtn" onclick="login()">Login</button>
+      <button id="signupBtn" class="primaryBtn" onclick="signup()" style="display:none">Create Account</button>
+      <button id="resetBtn" class="primaryBtn" onclick="resetPassword()" style="display:none">Send Password Reset Email</button>
+      <button id="resendVerifyBtn" class="ghostBtn fullWidth" onclick="resendVerificationEmail()" style="display:none">Resend Verification Email</button>
+      <p id="authHelp" class="tiny">Login with verified email.</p>
+    </div>
+  </section>
+  <div id="app" class="app" style="display:none">
+    <header class="topNav glass"><button class="logoBtn" onclick="setMode('home')"><span>🌍</span><b>Travel Explorer Pro</b></button><nav><button onclick="setMode('home')">Home</button><button onclick="setMode('explore')">Explore</button><button onclick="setMode('compare')">Compare</button><button onclick="setMode('trip')">Trip Plan</button><button onclick="setMode('swipe')">Swipe</button><button onclick="setMode('saved')">Saved</button></nav><div><button id="themeBtn">🌙</button><button class="logoutBtn" onclick="logout()">Logout</button></div></header>
+    <section class="hero glass"><div><p class="eyebrow">Dynamic test release</p><h1>Browse countries dynamically. Plan trips without fake prices.</h1><p>Countries and places are loaded from public live sources where available. If a live source is slow, users can manually enter the country/place and use live search links.</p><div class="heroActions"><button class="primaryBtn" onclick="setMode('explore')">Explore World</button><button class="ghostBtn" onclick="setMode('trip')">Build Trip Plan</button><button class="ghostBtn" onclick="randomCountry()">Surprise Me</button></div></div><div class="heroStats"><div><b id="statCountries">0</b><span>Countries</span></div><div><b id="statSaved">0</b><span>Saved</span></div><div><b id="statCompare">0</b><span>Compare</span></div></div></section>
+    <section class="controls glass"><div class="field searchWrap"><label>Country / city / place search</label><input id="searchInput" autocomplete="off" placeholder="Type country, city, place e.g. Japan, Paris, Taj Mahal" /><div id="suggestions" class="suggestions"></div></div><div class="field"><label>Region filter</label><select id="regionFilter"><option value="all">All regions</option></select></div><div class="field"><label>Sort countries</label><select id="sortSelect"><option value="az">A-Z</option><option value="population">Population</option><option value="region">Region</option></select></div><button id="viewToggle">Grid View</button></section>
+    <main id="appContent"></main>
+  </div>
+  <button id="topBtn">↑</button>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
